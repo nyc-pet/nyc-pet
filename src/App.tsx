@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import { ThemeProvider } from "./lib/themeContext";
 import { useEffect, useState } from "react";
 import Discover from "./pages/Discover";
@@ -97,10 +97,12 @@ function SplashScreen({ onDone }: { onDone: () => void }) {
 
 function AppShell() {
   const location = useLocation();
+  const navType = useNavigationType();
   const noNav = ["/login", "/report", "/about", "/how-to-help", "/success-stories", "/contact", "/safety-tips", "/terms", "/privacy", "/admin", "/reset-password"].includes(location.pathname) || location.pathname.startsWith("/pet/") || location.pathname.startsWith("/chat/");
 
   return (
     <>
+      <div key={location.key} style={{ animation: navType !== "POP" ? "pageIn 0.22s cubic-bezier(0.25,0.46,0.45,0.94)" : "none", display: "contents" }}>
       <Routes>
         <Route path="/" element={<MapPage />} />
         <Route path="/discover" element={<Discover />} />
@@ -121,6 +123,7 @@ function AppShell() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/reset-password" element={<ResetPassword />} />
       </Routes>
+      </div>
       {!noNav && <BottomNav />}
       <GlobalMenu />
     </>

@@ -159,7 +159,21 @@ export default function Discover() {
       {/* Scrollable content */}
       <div style={{ flex: 1, overflowY: "auto", padding: "20px 20px 0" }}>
         {loading ? (
-          <div style={{ textAlign: "center", padding: "60px 0", color: "var(--gray-4)" }}>Loading…</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {/* Hero skeleton */}
+            <div className="skeleton" style={{ width: "100%", height: 320, borderRadius: 24, marginBottom: 8 }} />
+            {/* List skeletons */}
+            {[1,2,3].map(i => (
+              <div key={i} style={{ display: "flex", gap: 12, alignItems: "center", background: "#fff", borderRadius: 20, padding: 12 }}>
+                <div className="skeleton" style={{ width: 80, height: 80, borderRadius: 14, flexShrink: 0 }} />
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8 }}>
+                  <div className="skeleton" style={{ height: 14, width: "40%", borderRadius: 8 }} />
+                  <div className="skeleton" style={{ height: 18, width: "65%", borderRadius: 8 }} />
+                  <div className="skeleton" style={{ height: 12, width: "80%", borderRadius: 8 }} />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : filtered.length === 0 ? (
           <div style={{ textAlign: "center", padding: "80px 0" }}>
             <p style={{ fontSize: 18, fontWeight: 700, color: "var(--gray-3)" }}>No pets found</p>
@@ -202,7 +216,7 @@ function HeroCard({ post, onClick, userLat, userLng }: { post: PetPost; onClick:
     <div onClick={onClick} style={{ borderRadius: 24, overflow: "hidden", position: "relative", height: 320, cursor: "pointer", marginBottom: 4 }}>
       {/* Photo */}
       {post.photo_url
-        ? <img src={post.photo_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ? <img src={post.photo_url} alt="" onLoad={e => (e.currentTarget.style.opacity = "1")} style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0, transition: "opacity 0.4s ease" }} />
         : <div style={{ width: "100%", height: "100%", background: "linear-gradient(135deg, #e2e8f0, #f1f5f9)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64 }}>🐾</div>
       }
 
@@ -258,7 +272,7 @@ function ListCard({ post, onClick, userLat, userLng }: { post: PetPost; onClick:
     <div onClick={onClick} style={{ display: "flex", gap: 14, background: "var(--white)", borderRadius: 20, overflow: "hidden", cursor: "pointer", boxShadow: "var(--shadow-sm)" }}>
       <div style={{ width: 96, height: 100, flexShrink: 0, background: "var(--gray-1)", position: "relative" }}>
         {post.photo_url
-          ? <img src={post.photo_url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          ? <img src={post.photo_url} alt="" onLoad={e => (e.currentTarget.style.opacity = "1")} style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0, transition: "opacity 0.4s ease" }} />
           : <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36 }}>🐾</div>
         }
       </div>

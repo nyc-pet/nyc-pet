@@ -31,13 +31,20 @@ html, body { height: 100%; background: var(--bg); }
   overflow-x: hidden;
 }
 
-button { border: none; cursor: pointer; font-family: inherit; background: none; }
+button { border: none; cursor: pointer; font-family: inherit; background: none; transition: transform 0.12s ease, opacity 0.12s ease; }
+button:active { transform: scale(0.95) !important; opacity: 0.85; }
 input { font-family: inherit; border: none; outline: none; background: none; }
 textarea { font-family: inherit; }
 
 h1, h2, h3, h4, h5, h6 { font-family: 'Fredoka', sans-serif; }
 a { text-decoration: none; color: inherit; }
-img { display: block; }
+img { display: block; transition: opacity 0.3s ease; }
+
+/* Remove default tap flash on mobile */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* Smooth scrolling everywhere */
+html { scroll-behavior: smooth; }
 
 /* Dark map background while tiles load */
 .leaflet-container { background: #242f3e !important; }
@@ -98,6 +105,22 @@ img { display: block; }
 .page { 
   min-height: 100dvh; 
   padding-bottom: 100px;
-  animation: fadeIn 0.18s ease;
+  animation: pageIn 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 10px;
+}

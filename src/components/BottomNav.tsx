@@ -2,6 +2,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useTheme } from "../lib/themeContext";
 import { useState } from "react";
 import ReportGate from "./ReportGate";
+import { hapticLight, hapticMedium } from "../lib/haptics";
 
 export default function BottomNav() {
   const navigate = useNavigate();
@@ -47,7 +48,7 @@ export default function BottomNav() {
         </svg>
 
         {/* Home (was Map) — first slot */}
-        <button onClick={() => navigate("/")} style={itemStyle(active("/"), activeColor, inactiveColor)}>
+        <button onClick={() => { hapticLight(); navigate("/"); }} style={itemStyle(active("/"), activeColor, inactiveColor)}>
           <svg viewBox="0 0 28 28" style={iconStyle}>
             <path
               d="M14 1C7.8 1 3.5 5.8 3.5 11.5c0 7 10.5 15 10.5 15s10.5-8 10.5-15C24.5 5.8 20.2 1 14 1Z"
@@ -59,7 +60,7 @@ export default function BottomNav() {
         </button>
 
         {/* Discover — second slot */}
-        <button onClick={() => navigate("/discover")} style={{ ...itemStyle(active("/discover"), activeColor, inactiveColor), left: "30.9%" }}>
+        <button onClick={() => { hapticLight(); navigate("/discover"); }} style={{ ...itemStyle(active("/discover"), activeColor, inactiveColor), left: "30.9%" }}>
           <svg viewBox="0 0 28 28" style={iconStyle}>
             <circle cx="12" cy="12" r="10"/>
             <path d="m20 20 6 6"/>
@@ -68,7 +69,7 @@ export default function BottomNav() {
         </button>
 
         {/* Saved */}
-        <button onClick={() => navigate("/saved")} style={{ ...itemStyle(active("/saved"), activeColor, inactiveColor), left: "68.9%" }}>
+        <button onClick={() => { hapticLight(); navigate("/saved"); }} style={{ ...itemStyle(active("/saved"), activeColor, inactiveColor), left: "68.9%" }}>
           <svg viewBox="0 0 28 28" style={{ ...iconStyle, fill: active("/saved") ? "currentColor" : "none" }}>
             <path d="M14 24s-11-7-11-14a7 7 0 0 1 11-5.74A7 7 0 0 1 25 10c0 7-11 14-11 14Z"/>
           </svg>
@@ -76,7 +77,7 @@ export default function BottomNav() {
         </button>
 
         {/* Profile */}
-        <button onClick={() => navigate("/profile")} style={{ ...itemStyle(active("/profile"), activeColor, inactiveColor), left: "87.3%" }}>
+        <button onClick={() => { hapticLight(); navigate("/profile"); }} style={{ ...itemStyle(active("/profile"), activeColor, inactiveColor), left: "87.3%" }}>
           <svg viewBox="0 0 28 28" style={iconStyle}>
             <circle cx="14" cy="7" r="5.5"/>
             <path d="M5 23c0-8 18-8 18 0 0 4-18 4-18 0Z"/>
@@ -86,7 +87,7 @@ export default function BottomNav() {
 
         {/* Center orb button */}
         <button
-          onClick={() => setShowGate(true)}
+          onClick={() => { hapticMedium(); setShowGate(true); }}
           style={{
             position: "absolute",
             left: "50%",
