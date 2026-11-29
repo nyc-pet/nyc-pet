@@ -129,7 +129,7 @@ export default function AppHeader({ onMenuOpen }: Props) {
 
             {/* Dropdown panel */}
             {showNotifs && (
-              <div style={{ position: "absolute", top: 56, right: 0, width: 300, background: "#fff", borderRadius: 20, boxShadow: "0 8px 40px rgba(0,0,0,0.15)", zIndex: 1000, overflow: "hidden", border: "1px solid #f0f0f0" }}>
+              <div style={{ position: "absolute", top: 56, right: 0, width: 300, background: "#fff", borderRadius: 20, boxShadow: "0 8px 40px rgba(0,0,0,0.15)", zIndex: 9500, overflow: "hidden", border: "1px solid #f0f0f0" }}>
                 {/* Header */}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 16px", borderBottom: "1px solid #f0f0f0" }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: "#111" }}>Notifications</span>
