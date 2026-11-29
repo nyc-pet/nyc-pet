@@ -122,7 +122,7 @@ export default function MapPage() {
     });
     filtered.forEach(post => {
       if (!post.lat || !post.lng) return;
-      L.marker([post.lat, post.lng], { icon: makePinIcon(post.status === "lost" ? "#ff3b30" : post.status === "stray" ? "#f97316" : "#34c759") })
+      L.marker([post.lat, post.lng], { icon: makePinIcon(post.status === "lost" ? "#ff3b30" : post.status === "stray" ? "#7c3aed" : "#34c759") })
         .addTo(map).on("click", () => setSelected(post));
     });
   }, [posts, search, radius, searchCenter, mapReady, statusFilter]);
@@ -293,7 +293,7 @@ export default function MapPage() {
             {([
               { key: "all",   label: "All",   dot: null },
               { key: "lost",  label: "Lost",  dot: "#ff3b30" },
-              { key: "stray", label: "Stray", dot: "#f97316" },
+              { key: "stray", label: "Stray", dot: "#7c3aed" },
               { key: "found", label: "Found", dot: "#34c759" },
             ] as { key: "all"|"lost"|"stray"|"found"; label: string; dot: string|null }[]).map(({ key, label, dot }) => (
               <button key={key} onClick={() => setStatusFilter(key)}
@@ -349,7 +349,7 @@ export default function MapPage() {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     {/* Status + date pills */}
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, flexWrap: "wrap" }}>
-                      <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : selected.status === "stray" ? "#fff7ed" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : selected.status === "stray" ? "#f97316" : "#34c759" }}>
+                      <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : selected.status === "stray" ? "#f5f3ff" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : selected.status === "stray" ? "#7c3aed" : "#34c759" }}>
                         {selected.status === "lost" ? "Lost" : selected.status === "stray" ? "Stray" : "Found"}
                       </span>
                       <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 600, background: "#111", color: "#fff" }}>

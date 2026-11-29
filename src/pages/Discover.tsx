@@ -234,8 +234,8 @@ function HeroCard({ post, onClick, userLat, userLng }: { post: PetPost; onClick:
           </div>
         </div>
         <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:6, flexShrink:0 }}>
-          <div style={{ padding: "5px 12px", borderRadius: 20, background: isLost ? "#fff0ef" : post.status === "stray" ? "#fff7ed" : "#f0fff4" }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: isLost ? "var(--lost)" : post.status === "stray" ? "#f97316" : "var(--found)" }}>
+          <div style={{ padding: "5px 12px", borderRadius: 20, background: isLost ? "#fff0ef" : post.status === "stray" ? "#f5f3ff" : "#f0fff4" }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: isLost ? "var(--lost)" : post.status === "stray" ? "#7c3aed" : "var(--found)" }}>
               {isLost ? "Lost" : post.status === "stray" ? "Stray" : "Found"}
             </span>
           </div>
@@ -264,7 +264,7 @@ function ListCard({ post, onClick, userLat, userLng }: { post: PetPost; onClick:
       </div>
       <div style={{ flex: 1, padding: "14px 14px 14px 0", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-          <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 10, fontWeight: 700, background: isLost ? "#fff0ef" : post.status === "stray" ? "#fff7ed" : "#f0fff4", color: isLost ? "var(--lost)" : post.status === "stray" ? "#f97316" : "var(--found)" }}>
+          <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 10, fontWeight: 700, background: isLost ? "#fff0ef" : post.status === "stray" ? "#f5f3ff" : "#f0fff4", color: isLost ? "var(--lost)" : post.status === "stray" ? "#7c3aed" : "var(--found)" }}>
             {isLost ? "Lost" : post.status === "stray" ? "Stray" : "Found"}
           </span>
         </div>

@@ -266,7 +266,7 @@ export default function Admin() {
                 <p style={{ fontSize: 11, fontWeight: 700, color: "#555", letterSpacing: 1, textTransform: "uppercase", marginBottom: 10 }}>Breakdown</p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   <StatRow label="Lost" value={postStats.lost} color="#ff3b30" />
-                  <StatRow label="Stray" value={postStats.stray} color="#f97316" />
+                  <StatRow label="Stray" value={postStats.stray} color="#7c3aed" />
                   <StatRow label="Found" value={postStats.found} color="#34c759" />
                 </div>
               </div>
@@ -321,7 +321,7 @@ export default function Admin() {
                           <p style={{ fontSize: 12, color: "#666", margin: 0 }}>{post.species}{post.breed ? ` · ${post.breed}` : ""}</p>
                         </td>
                         <td style={{ padding: "10px 16px" }}>
-                          <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: post.status === "lost" ? "#3a1a1a" : post.status === "stray" ? "#2a1800" : "#1a3a1a", color: post.status === "lost" ? "#ff3b30" : post.status === "stray" ? "#f97316" : "#34c759" }}>{post.status}</span>
+                          <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: post.status === "lost" ? "#3a1a1a" : post.status === "stray" ? "#1e1040" : "#1a3a1a", color: post.status === "lost" ? "#ff3b30" : post.status === "stray" ? "#7c3aed" : "#34c759" }}>{post.status}</span>
                         </td>
                         <td style={{ padding: "10px 16px", maxWidth: 180 }}>
                           <p style={{ fontSize: 13, color: "#888", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", margin: 0 }}>{post.last_seen_address || "—"}</p>
@@ -441,8 +441,8 @@ export default function Admin() {
                     <p style={{ fontSize: 11, color: "#555", fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.8, margin: "0 0 6px" }}>Status</p>
                     <div style={{ display: "flex", gap: 8 }}>
                       {(["lost", "stray", "found"] as const).map(s => {
-                        const activeColor = s === "lost" ? "#ff3b30" : s === "stray" ? "#f97316" : "#34c759";
-                        const activeBg   = s === "lost" ? "#3a1a1a" : s === "stray" ? "#2a1800" : "#1a3a1a";
+                        const activeColor = s === "lost" ? "#ff3b30" : s === "stray" ? "#7c3aed" : "#34c759";
+                        const activeBg   = s === "lost" ? "#3a1a1a" : s === "stray" ? "#1e1040" : "#1a3a1a";
                         const isActive   = postForm.status === s;
                         return (
                           <button key={s} onClick={() => setPostForm(f => ({ ...f, status: s }))}
