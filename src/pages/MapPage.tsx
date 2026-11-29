@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../lib/themeContext";
 import { useNavigate } from "react-router-dom";
-import { Search, X, SlidersHorizontal, Check, LocateFixed, Sun, Moon } from "lucide-react";
+import { Search, X, SlidersHorizontal, Check, LocateFixed, Sun, Moon, MapPin, PawPrint, Palette } from "lucide-react";
 import AppHeader from "../components/AppHeader";
 import { supabase } from "../lib/supabase";
 import type { PetPost } from "../lib/supabase";
@@ -343,7 +343,7 @@ export default function MapPage() {
                 <div style={{ display: "flex", gap: 16, alignItems: "flex-start", padding: "44px 20px 20px" }}>
                   {selected.photo_url
                     ? <img src={selected.photo_url} style={{ width: 96, height: 96, borderRadius: 20, objectFit: "cover", flexShrink: 0 }} />
-                    : <div style={{ width: 96, height: 96, borderRadius: 20, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, flexShrink: 0 }}>🐾</div>
+                    : <div style={{ width: 96, height: 96, borderRadius: 20, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}><PawPrint size={36} color="#bbb" strokeWidth={1.5} /></div>
                   }
                   <div style={{ flex: 1, minWidth: 0 }}>
                     {/* Status + date pills */}
@@ -360,8 +360,8 @@ export default function MapPage() {
                       {selected.name || selected.species}
                     </p>
                     {/* Address */}
-                    <p style={{ fontSize: 13, color: "#9ca3af", marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      📍 {selected.last_seen_address}
+                    <p style={{ fontSize: 13, color: "#9ca3af", marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", display: "flex", alignItems: "center", gap: 4 }}>
+                      <MapPin size={12} color="#9ca3af" /> {selected.last_seen_address}
                     </p>
                   </div>
                 </div>
@@ -369,8 +369,9 @@ export default function MapPage() {
                 {/* Detail pills: Species, Breed, Color */}
                 <div style={{ display: "flex", gap: 8, padding: "0 20px 24px", flexWrap: "wrap" }}>
                   {selected.species && (
-                    <span style={{ padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600, background: "#f5f5f7", color: "#333" }}>
-                      🐾 {selected.species.charAt(0).toUpperCase() + selected.species.slice(1)}
+                    <span style={{ padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600, background: "#f5f5f7", color: "#333", display: "flex", alignItems: "center", gap: 5 }}>
+                      <PawPrint size={13} color="#555" strokeWidth={2} />
+                      {selected.species.charAt(0).toUpperCase() + selected.species.slice(1)}
                     </span>
                   )}
                   {selected.breed && (
@@ -379,8 +380,9 @@ export default function MapPage() {
                     </span>
                   )}
                   {selected.color && (
-                    <span style={{ padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600, background: "#f5f5f7", color: "#333" }}>
-                      🎨 {selected.color}
+                    <span style={{ padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600, background: "#f5f5f7", color: "#333", display: "flex", alignItems: "center", gap: 5 }}>
+                      <Palette size={13} color="#555" strokeWidth={2} />
+                      {selected.color}
                     </span>
                   )}
                 </div>
