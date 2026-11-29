@@ -317,49 +317,55 @@ export default function MapPage() {
           )}
         </div>
 
-        {/* Selected pet — bottom sheet */}
+        {/* Selected pet — bottom sheet (same style as GlobalMenu) */}
         {selected && (
           <>
             {/* Backdrop */}
-            <div onClick={() => setSelected(null)} style={{ position: "absolute", inset: 0, zIndex: 1100, background: "rgba(0,0,0,0.3)" }} />
+            <div onClick={() => setSelected(null)} style={{ position: "fixed", inset: 0, zIndex: 9000, background: "rgba(0,0,0,0.4)" }} />
 
             {/* Sheet */}
-            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, zIndex: 1200, background: "#fff", borderRadius: "32px 32px 0 0", paddingBottom: "calc(16px + env(safe-area-inset-bottom))", animation: "slideUp 0.28s ease" }}>
+            <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 9001, display: "flex", flexDirection: "column", animation: "slideUp 0.3s cubic-bezier(0.32,0.72,0,1)", filter: "drop-shadow(0 -6px 20px rgba(0,0,0,0.2))" }}>
 
-              {/* Arch notch with X button */}
-              <div style={{ display: "flex", justifyContent: "center", marginTop: -22 }}>
-                <button onClick={() => setSelected(null)} style={{ width: 44, height: 44, borderRadius: "50%", background: "#fff", border: "none", boxShadow: "0 2px 12px rgba(0,0,0,0.15)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", zIndex: 1 }}>
-                  <X size={18} color="#111" strokeWidth={2.5} />
-                </button>
-              </div>
+              {/* Arch SVG — same as GlobalMenu */}
+              <svg style={{ position: "absolute", bottom: "calc(100% - 1px)", left: 0, width: "100%", display: "block" }} viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="white" d="M0 34 C0 15 15 0 34 0 H136 C159 0 175 28 195 28 C215 28 231 0 254 0 H356 C375 0 390 15 390 34 Z"/>
+              </svg>
 
-              {/* Content */}
-              <div style={{ display: "flex", gap: 16, alignItems: "center", padding: "16px 20px 20px" }}>
-                {selected.photo_url
-                  ? <img src={selected.photo_url} style={{ width: 80, height: 80, borderRadius: 20, objectFit: "cover", flexShrink: 0 }} />
-                  : <div style={{ width: 80, height: 80, borderRadius: 20, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, flexShrink: 0 }}>🐾</div>
-                }
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                    <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : "#34c759" }}>
-                      {selected.status === "lost" ? "Lost" : "Found"}
-                    </span>
-                    <span style={{ fontSize: 12, color: "#9ca3af" }}>{timeAgo(selected.created_at)}</span>
+              {/* X button in arch dip */}
+              <button onClick={() => setSelected(null)} style={{ position: "absolute", top: -53, left: "50%", transform: "translateX(-50%)", width: 44, height: 44, border: 0, borderRadius: "50%", background: "white", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
+                <X size={18} color="#111" strokeWidth={2.5} />
+              </button>
+
+              {/* White sheet content */}
+              <div style={{ background: "#fff", paddingBottom: "calc(28px + env(safe-area-inset-bottom))" }}>
+                {/* Pet info row */}
+                <div style={{ display: "flex", gap: 16, alignItems: "center", padding: "28px 20px 20px" }}>
+                  {selected.photo_url
+                    ? <img src={selected.photo_url} style={{ width: 88, height: 88, borderRadius: 20, objectFit: "cover", flexShrink: 0 }} />
+                    : <div style={{ width: 88, height: 88, borderRadius: 20, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, flexShrink: 0 }}>🐾</div>
+                  }
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                      <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : "#34c759" }}>
+                        {selected.status === "lost" ? "Lost" : "Found"}
+                      </span>
+                      <span style={{ fontSize: 12, color: "#9ca3af" }}>{timeAgo(selected.created_at)}</span>
+                    </div>
+                    <p style={{ fontSize: 20, fontWeight: 800, color: "#000", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {selected.name || selected.species}
+                    </p>
+                    <p style={{ fontSize: 13, color: "#9ca3af", marginTop: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {selected.last_seen_address}
+                    </p>
                   </div>
-                  <p style={{ fontSize: 18, fontWeight: 800, color: "#000", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                    {selected.name || selected.species}
-                  </p>
-                  <p style={{ fontSize: 13, color: "#9ca3af", marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                    {selected.last_seen_address}
-                  </p>
                 </div>
-              </div>
 
-              {/* View button */}
-              <div style={{ padding: "0 20px" }}>
-                <button onClick={() => navigate(`/pet/${selected.id}`)} style={{ width: "100%", padding: "15px", background: "#111", borderRadius: 18, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", border: "none" }}>
-                  View Post
-                </button>
+                {/* View button */}
+                <div style={{ padding: "0 20px" }}>
+                  <button onClick={() => navigate(`/pet/${selected.id}`)} style={{ width: "100%", padding: "16px", background: "#111", borderRadius: 18, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", border: "none" }}>
+                    View Post
+                  </button>
+                </div>
               </div>
             </div>
           </>
