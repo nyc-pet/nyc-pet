@@ -312,7 +312,7 @@ export default function MapPage() {
 
           {/* Found — standalone button */}
           <button onClick={() => setStatusFilter(statusFilter === "found" ? "all" : "found")}
-            style={{ padding: "7px 14px", borderRadius: 10, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.18s", backdropFilter: "blur(12px)",
+            style={{ padding: "11px 14px", borderRadius: 10, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.18s", backdropFilter: "blur(12px)",
               background: statusFilter === "found" ? "#34c759" : "rgba(255,255,255,0.92)",
               color: statusFilter === "found" ? "#fff" : "#555",
               boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
