@@ -277,7 +277,7 @@ export default function Report() {
   function canContinue(): boolean {
     if (step === "status")     return !!draft.status;
     if (step === "species")    return !!draft.species;
-    if (step === "name")       return draft.name.trim().length > 0;
+    if (step === "name")       return draft.status === "stray" || draft.name.trim().length > 0;
     if (step === "appearance") return true; // optional
     if (step === "photos")     return true; // optional
     if (step === "location")   return draft.location.trim().length > 0 && draft.borough.trim().length > 0 && draft.borough !== "__other__";
@@ -299,7 +299,7 @@ export default function Report() {
   const heroTitle: Record<StepKey, string> = {
     status:     draft.status === "stray" ? "You found a stray!" : "Lost a pet?",
     species:    "What kind of pet?",
-    name:       `What's your ${draft.species?.toLowerCase() || "pet"}'s name?`,
+    name:       draft.status === "stray" ? "Does it have a name or tag?" : `What's your ${draft.species?.toLowerCase() || "pet"}'s name?`,
     appearance: `Describe ${draft.name || "your pet"}`,
     photos:     `Add photos of ${draft.name || "your pet"}`,
     location:   draft.status === "lost" ? `Where was ${draft.name || "your pet"} last seen?` : `Where did you find ${draft.name || "this pet"}?`,
@@ -310,7 +310,7 @@ export default function Report() {
   const heroSub: Record<StepKey, string> = {
     status:     "Tell us what happened",
     species:    "Select the animal type",
-    name:       "What do they respond to?",
+    name:       draft.status === "stray" ? "Check the collar — leave blank if unknown" : "What do they respond to?",
     appearance: "Help people recognize them",
     photos:     "Clear photos increase chances",
     location:   "Be as specific as possible",
@@ -675,6 +675,7 @@ function SpeciesStep({ draft, setDraft, onSelect }: { draft: Draft; setDraft: Re
 
 /* ─── Step: Name ────────────────────────────────────────── */
 function NameStep({ draft, setDraft }: { draft: Draft; setDraft: React.Dispatch<React.SetStateAction<Draft>> }) {
+  const isStray = draft.status === "stray";
   return (
     <div style={{ paddingTop:16 }}>
       <input
@@ -682,9 +683,14 @@ function NameStep({ draft, setDraft }: { draft: Draft; setDraft: React.Dispatch<
         type="text"
         value={draft.name}
         onChange={e => setDraft(d => ({ ...d, name: e.target.value }))}
-        placeholder={`e.g. Buddy, Luna, Max…`}
+        placeholder={isStray ? "e.g. Buddy — or leave blank" : "e.g. Buddy, Luna, Max…"}
         style={{ width:"100%", fontSize:36, fontWeight:800, color:"#111", background:"transparent", border:"none", outline:"none", borderBottom:"3px solid #111", paddingBottom:16, fontFamily:"Fredoka, sans-serif", letterSpacing:0.5, textAlign:"center" }}
       />
+      {isStray && (
+        <p style={{ marginTop:20, fontSize:13, color:"#aaa", textAlign:"center", lineHeight:1.5 }}>
+          Check the collar for a name tag. If the pet has no ID, just leave this blank and continue.
+        </p>
+      )}
     </div>
   );
 }
