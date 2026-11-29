@@ -291,7 +291,7 @@ export default function MapPage() {
         {/* Status filter toggles + fullscreen button — top of map */}
         <div style={{ position: "absolute", top: 16, left: "50%", transform: "translateX(-50%)", zIndex: 1000, display: "flex", alignItems: "center", gap: 8 }}>
           {/* Filter pill */}
-          <div style={{ display: "flex", background: "rgba(20,20,20,0.82)", backdropFilter: "blur(12px)", borderRadius: 28, padding: "4px 4px", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", gap: 2 }}>
+          <div style={{ display: "flex", background: "rgba(255,255,255,0.92)", backdropFilter: "blur(12px)", borderRadius: 12, padding: "4px 4px", boxShadow: "0 4px 20px rgba(0,0,0,0.2)", gap: 2 }}>
             {([
               { key: "all",   label: "All",   dot: null },
               { key: "lost",  label: "Lost",  dot: "#ff3b30" },
@@ -299,9 +299,9 @@ export default function MapPage() {
               { key: "found", label: "Found", dot: "#34c759" },
             ] as { key: "all"|"lost"|"stray"|"found"; label: string; dot: string|null }[]).map(({ key, label, dot }) => (
               <button key={key} onClick={() => setStatusFilter(key)}
-                style={{ padding: "7px 14px", borderRadius: 24, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.18s",
-                  background: statusFilter === key ? "#fff" : "transparent",
-                  color: statusFilter === key ? "#111" : "rgba(255,255,255,0.6)",
+                style={{ padding: "7px 14px", borderRadius: 8, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.18s",
+                  background: statusFilter === key ? "#111" : "transparent",
+                  color: statusFilter === key ? "#fff" : "#555",
                   boxShadow: statusFilter === key ? "0 2px 8px rgba(0,0,0,0.15)" : "none",
                 }}>
                 {dot && <span style={{ width: 7, height: 7, borderRadius: "50%", background: dot, display: "inline-block", flexShrink: 0, boxShadow: `0 0 4px ${dot}` }} />}
@@ -313,10 +313,10 @@ export default function MapPage() {
 
           {/* Fullscreen toggle button */}
           <button onClick={() => setFullscreen(f => !f)}
-            style={{ width: 36, height: 36, borderRadius: "50%", border: "none", cursor: "pointer", background: "rgba(20,20,20,0.82)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", flexShrink: 0 }}>
+            style={{ width: 36, height: 36, borderRadius: 10, border: "none", cursor: "pointer", background: "rgba(255,255,255,0.92)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 20px rgba(0,0,0,0.2)", flexShrink: 0 }}>
             {fullscreen
-              ? <Minimize2 size={15} color="#fff" strokeWidth={2.2} />
-              : <Maximize2 size={15} color="#fff" strokeWidth={2.2} />
+              ? <Minimize2 size={15} color="#111" strokeWidth={2.2} />
+              : <Maximize2 size={15} color="#111" strokeWidth={2.2} />
             }
           </button>
         </div>
