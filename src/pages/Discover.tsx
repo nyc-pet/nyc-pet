@@ -5,7 +5,7 @@ import AppHeader from "../components/AppHeader";
 import { supabase } from "../lib/supabase";
 import type { PetPost } from "../lib/supabase";
 
-const FILTERS = ["All", "Lost", "Found"];
+const FILTERS = ["All", "Lost", "Stray", "Found"];
 
 function timeAgo(d: string) {
   const h = Math.floor((Date.now() - new Date(d).getTime()) / 3600000);
@@ -234,9 +234,9 @@ function HeroCard({ post, onClick, userLat, userLng }: { post: PetPost; onClick:
           </div>
         </div>
         <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:6, flexShrink:0 }}>
-          <div style={{ padding: "5px 12px", borderRadius: 20, background: isLost ? "#fff0ef" : "#f0fff4" }}>
-            <span style={{ fontSize: 11, fontWeight: 700, color: isLost ? "var(--lost)" : "var(--found)" }}>
-              {isLost ? "Lost" : "Found"}
+          <div style={{ padding: "5px 12px", borderRadius: 20, background: isLost ? "#fff0ef" : post.status === "stray" ? "#fff7ed" : "#f0fff4" }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: isLost ? "var(--lost)" : post.status === "stray" ? "#f97316" : "var(--found)" }}>
+              {isLost ? "Lost" : post.status === "stray" ? "Stray" : "Found"}
             </span>
           </div>
           {dist !== null && (
@@ -264,8 +264,8 @@ function ListCard({ post, onClick, userLat, userLng }: { post: PetPost; onClick:
       </div>
       <div style={{ flex: 1, padding: "14px 14px 14px 0", display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-          <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 10, fontWeight: 700, background: isLost ? "#fff0ef" : "#f0fff4", color: isLost ? "var(--lost)" : "var(--found)" }}>
-            {isLost ? "Lost" : "Found"}
+          <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 10, fontWeight: 700, background: isLost ? "#fff0ef" : post.status === "stray" ? "#fff7ed" : "#f0fff4", color: isLost ? "var(--lost)" : post.status === "stray" ? "#f97316" : "var(--found)" }}>
+            {isLost ? "Lost" : post.status === "stray" ? "Stray" : "Found"}
           </span>
         </div>
         <p style={{ fontSize: 15, fontWeight: 700, color: "#000" }}>{post.name || post.species}</p>

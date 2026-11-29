@@ -43,7 +43,7 @@ export default function MapPage() {
   const [searchCenter, setSearchCenter] = useState<[number, number] | null>(null);
   const [locating, setLocating] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
-  const [statusFilter, setStatusFilter] = useState<"all" | "lost" | "found">("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | "lost" | "stray" | "found">("all");
   const tileLayer = useRef<L.TileLayer | null>(null);
   const { setIsDark, setMenuOpen } = useTheme();
 
@@ -122,7 +122,7 @@ export default function MapPage() {
     });
     filtered.forEach(post => {
       if (!post.lat || !post.lng) return;
-      L.marker([post.lat, post.lng], { icon: makePinIcon(post.status === "lost" ? "#ff3b30" : "#34c759") })
+      L.marker([post.lat, post.lng], { icon: makePinIcon(post.status === "lost" ? "#ff3b30" : post.status === "stray" ? "#f97316" : "#34c759") })
         .addTo(map).on("click", () => setSelected(post));
     });
   }, [posts, search, radius, searchCenter, mapReady, statusFilter]);
@@ -293,8 +293,9 @@ export default function MapPage() {
             {([
               { key: "all",   label: "All",   dot: null },
               { key: "lost",  label: "Lost",  dot: "#ff3b30" },
+              { key: "stray", label: "Stray", dot: "#f97316" },
               { key: "found", label: "Found", dot: "#34c759" },
-            ] as { key: "all"|"lost"|"found"; label: string; dot: string|null }[]).map(({ key, label, dot }) => (
+            ] as { key: "all"|"lost"|"stray"|"found"; label: string; dot: string|null }[]).map(({ key, label, dot }) => (
               <button key={key} onClick={() => setStatusFilter(key)}
                 style={{ padding: "6px 14px", borderRadius: 20, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.2s",
                   background: statusFilter === key ? "#111" : "transparent",
@@ -348,8 +349,8 @@ export default function MapPage() {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     {/* Status + date pills */}
                     <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, flexWrap: "wrap" }}>
-                      <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : "#34c759" }}>
-                        {selected.status === "lost" ? "Lost" : "Found"}
+                      <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : selected.status === "stray" ? "#fff7ed" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : selected.status === "stray" ? "#f97316" : "#34c759" }}>
+                        {selected.status === "lost" ? "Lost" : selected.status === "stray" ? "Stray" : "Found"}
                       </span>
                       <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 600, background: "#111", color: "#fff" }}>
                         {timeAgo(selected.created_at)}

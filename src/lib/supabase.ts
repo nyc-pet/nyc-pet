@@ -33,7 +33,7 @@ export interface PetPost {
   species: string;
   breed: string | null;
   color: string | null;
-  status: "lost" | "found";
+  status: "lost" | "stray" | "found";
   last_seen_address: string;
   description: string | null;
   photo_url: string | null;

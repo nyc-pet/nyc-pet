@@ -20,7 +20,7 @@ const markerIcon = L.icon({
 import { supabase } from "../lib/supabase";
 
 /* ─── Types ─────────────────────────────────────────────── */
-type Status  = "lost" | "found";
+type Status  = "lost" | "stray" | "found";
 type SizeOpt = "Tiny" | "Small" | "Medium" | "Large";
 type StepKey = "status" | "species" | "name" | "appearance" | "photos" | "location" | "contact" | "preview";
 
@@ -297,7 +297,7 @@ export default function Report() {
   };
 
   const heroTitle: Record<StepKey, string> = {
-    status:     draft.status === "found" ? "You found a pet!" : "Lost a pet?",
+    status:     draft.status === "stray" ? "You found a stray!" : "Lost a pet?",
     species:    "What kind of pet?",
     name:       `What's your ${draft.species?.toLowerCase() || "pet"}'s name?`,
     appearance: `Describe ${draft.name || "your pet"}`,
@@ -446,10 +446,10 @@ export default function Report() {
       {step === "preview" && (
         <div style={{ position:"fixed", bottom:0, left:0, right:0, padding:"16px 24px 32px", background:"linear-gradient(0deg,#fff 60%,transparent)", zIndex:10 }}>
           <button onClick={submit} disabled={submitting}
-            style={{ width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", padding:"6px 6px 6px 28px", background: draft.status === "found" ? "#16a34a" : "#dc2626", borderRadius:60, opacity: submitting ? 0.7 : 1 }}>
+            style={{ width:"100%", display:"flex", alignItems:"center", justifyContent:"space-between", padding:"6px 6px 6px 28px", background: draft.status === "stray" ? "#f97316" : draft.status === "found" ? "#16a34a" : "#dc2626", borderRadius:60, opacity: submitting ? 0.7 : 1 }}>
             <span style={{ fontSize:16, fontWeight:700, color:"#fff" }}>{submitting ? "Submitting…" : "Submit Report"}</span>
             <div style={{ width:48, height:48, borderRadius:24, background:"#fff", display:"flex", alignItems:"center", justifyContent:"center" }}>
-              <CheckCircle size={22} color={draft.status === "found" ? "#16a34a" : "#dc2626"} strokeWidth={2.5} />
+              <CheckCircle size={22} color={draft.status === "stray" ? "#f97316" : draft.status === "found" ? "#16a34a" : "#dc2626"} strokeWidth={2.5} />
             </div>
           </button>
         </div>
@@ -629,8 +629,8 @@ function StatusStep({ draft, setDraft, onSelect }: { draft: Draft; setDraft: Rea
       </div>
 
       {[
-        { val:"lost"  as Status, label:"My pet is lost", sub:"I'm looking for my pet", icon:<HeartCrack size={28} color="#dc2626" fill="#fecaca" strokeWidth={2}/>, bg:"#fff5f5", border:"#fecaca", accent:"#dc2626" },
-        { val:"found" as Status, label:"I found a pet",  sub:"I found someone else's pet", icon:<Heart size={28} color="#60a5fa" fill="#bfdbfe" strokeWidth={1.8}/>, bg:"#eff6ff", border:"#bfdbfe", accent:"#60a5fa" },
+        { val:"lost"  as Status, label:"My pet is lost",         sub:"I'm looking for my pet",          icon:<HeartCrack size={28} color="#dc2626" fill="#fecaca" strokeWidth={2}/>,   bg:"#fff5f5", border:"#fecaca", accent:"#dc2626" },
+        { val:"stray" as Status, label:"I found a stray pet",    sub:"I found someone else's pet",        icon:<Heart size={28} color="#f97316" fill="#fed7aa" strokeWidth={1.8}/>,       bg:"#fff7ed", border:"#fed7aa", accent:"#f97316" },
       ].map(o => (
         <button key={o.val} onClick={() => pick(o.val)}
           style={{ width:"100%", padding:"24px 20px", background: draft.status === o.val ? o.bg : "#f8faff", borderRadius:24, border:`2px solid ${draft.status === o.val ? o.border : "transparent"}`, display:"flex", alignItems:"center", gap:16, textAlign:"left", transition:"all 0.2s" }}>
@@ -1193,7 +1193,7 @@ function PreviewStep({ draft, jumpTo }: { draft: Draft; jumpTo: (s: StepKey) => 
               <Camera size={36} color="#ccc" strokeWidth={1.5} />
             </div>
         }
-        <div style={{ position: "absolute", top: 12, left: 12, background: draft.status === "lost" ? "#dc2626" : "#16a34a", padding: "5px 14px", borderRadius: 30 }}>
+        <div style={{ position: "absolute", top: 12, left: 12, background: draft.status === "lost" ? "#dc2626" : draft.status === "stray" ? "#f97316" : "#16a34a", padding: "5px 14px", borderRadius: 30 }}>
           <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", textTransform: "uppercase", letterSpacing: 1 }}>{draft.status}</span>
         </div>
         {/* Edit overlay */}
