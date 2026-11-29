@@ -337,32 +337,57 @@ export default function MapPage() {
               </button>
 
               {/* White sheet content */}
-              <div style={{ background: "#fff", paddingBottom: "calc(56px + env(safe-area-inset-bottom))" }}>
+              <div style={{ background: "#fff", paddingBottom: "calc(48px + env(safe-area-inset-bottom))" }}>
+
                 {/* Pet info row */}
-                <div style={{ display: "flex", gap: 16, alignItems: "center", padding: "40px 20px 32px" }}>
+                <div style={{ display: "flex", gap: 16, alignItems: "flex-start", padding: "44px 20px 20px" }}>
                   {selected.photo_url
-                    ? <img src={selected.photo_url} style={{ width: 88, height: 88, borderRadius: 20, objectFit: "cover", flexShrink: 0 }} />
-                    : <div style={{ width: 88, height: 88, borderRadius: 20, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, flexShrink: 0 }}>🐾</div>
+                    ? <img src={selected.photo_url} style={{ width: 96, height: 96, borderRadius: 20, objectFit: "cover", flexShrink: 0 }} />
+                    : <div style={{ width: 96, height: 96, borderRadius: 20, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, flexShrink: 0 }}>🐾</div>
                   }
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                    {/* Status + date pills */}
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 8, flexWrap: "wrap" }}>
                       <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : "#34c759" }}>
                         {selected.status === "lost" ? "Lost" : "Found"}
                       </span>
-                      <span style={{ fontSize: 12, color: "#9ca3af" }}>{timeAgo(selected.created_at)}</span>
+                      <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 600, background: "#111", color: "#fff" }}>
+                        {timeAgo(selected.created_at)}
+                      </span>
                     </div>
-                    <p style={{ fontSize: 20, fontWeight: 800, color: "#000", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    {/* Name */}
+                    <p style={{ fontSize: 22, fontWeight: 800, color: "#000", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", margin: 0 }}>
                       {selected.name || selected.species}
                     </p>
-                    <p style={{ fontSize: 13, color: "#9ca3af", marginTop: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {selected.last_seen_address}
+                    {/* Address */}
+                    <p style={{ fontSize: 13, color: "#9ca3af", marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      📍 {selected.last_seen_address}
                     </p>
                   </div>
                 </div>
 
+                {/* Detail pills: Species, Breed, Color */}
+                <div style={{ display: "flex", gap: 8, padding: "0 20px 24px", flexWrap: "wrap" }}>
+                  {selected.species && (
+                    <span style={{ padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600, background: "#f5f5f7", color: "#333" }}>
+                      🐾 {selected.species.charAt(0).toUpperCase() + selected.species.slice(1)}
+                    </span>
+                  )}
+                  {selected.breed && (
+                    <span style={{ padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600, background: "#f5f5f7", color: "#333" }}>
+                      {selected.breed}
+                    </span>
+                  )}
+                  {selected.color && (
+                    <span style={{ padding: "6px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600, background: "#f5f5f7", color: "#333" }}>
+                      🎨 {selected.color}
+                    </span>
+                  )}
+                </div>
+
                 {/* View button */}
                 <div style={{ padding: "0 20px" }}>
-                  <button onClick={() => navigate(`/pet/${selected.id}`)} style={{ width: "100%", padding: "16px", background: "#111", borderRadius: 18, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", border: "none" }}>
+                  <button onClick={() => navigate(`/pet/${selected.id}`)} style={{ width: "100%", padding: "17px", background: "#111", borderRadius: 18, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", border: "none" }}>
                     View Post
                   </button>
                 </div>
