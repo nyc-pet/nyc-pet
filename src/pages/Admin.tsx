@@ -35,7 +35,7 @@ export default function Admin() {
   const [posts, setPosts] = useState<PetPost[]>([]);
   const [postFilter, setPostFilter] = useState<"all" | "pending" | "approved">("pending");
   const [selectedPost, setSelectedPost] = useState<PetPost | null>(null);
-  const [postStats, setPostStats] = useState({ total: 0, pending: 0, approved: 0, lost: 0, found: 0 });
+  const [postStats, setPostStats] = useState({ total: 0, pending: 0, approved: 0, lost: 0, stray: 0, found: 0 });
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
   // Users state
@@ -73,6 +73,7 @@ export default function Admin() {
         pending: data.filter((p: PetPost) => !p.approved).length,
         approved: data.filter((p: PetPost) => p.approved).length,
         lost: data.filter((p: PetPost) => p.status === "lost").length,
+        stray: data.filter((p: PetPost) => p.status === "stray").length,
         found: data.filter((p: PetPost) => p.status === "found").length,
       });
     }
@@ -265,6 +266,7 @@ export default function Admin() {
                 <p style={{ fontSize: 11, fontWeight: 700, color: "#555", letterSpacing: 1, textTransform: "uppercase", marginBottom: 10 }}>Breakdown</p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   <StatRow label="Lost" value={postStats.lost} color="#ff3b30" />
+                  <StatRow label="Stray" value={postStats.stray} color="#f97316" />
                   <StatRow label="Found" value={postStats.found} color="#34c759" />
                 </div>
               </div>
@@ -319,7 +321,7 @@ export default function Admin() {
                           <p style={{ fontSize: 12, color: "#666", margin: 0 }}>{post.species}{post.breed ? ` · ${post.breed}` : ""}</p>
                         </td>
                         <td style={{ padding: "10px 16px" }}>
-                          <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: post.status === "lost" ? "#3a1a1a" : "#1a3a1a", color: post.status === "lost" ? "#ff3b30" : "#34c759" }}>{post.status}</span>
+                          <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: post.status === "lost" ? "#3a1a1a" : post.status === "stray" ? "#2a1800" : "#1a3a1a", color: post.status === "lost" ? "#ff3b30" : post.status === "stray" ? "#f97316" : "#34c759" }}>{post.status}</span>
                         </td>
                         <td style={{ padding: "10px 16px", maxWidth: 180 }}>
                           <p style={{ fontSize: 13, color: "#888", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", margin: 0 }}>{post.last_seen_address || "—"}</p>
@@ -438,9 +440,17 @@ export default function Admin() {
                   <div>
                     <p style={{ fontSize: 11, color: "#555", fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.8, margin: "0 0 6px" }}>Status</p>
                     <div style={{ display: "flex", gap: 8 }}>
-                      {["lost", "found"].map(s => (
-                        <button key={s} onClick={() => setPostForm(f => ({ ...f, status: s as "lost" | "found" }))} style={{ flex: 1, padding: "8px", borderRadius: 8, border: `1px solid ${postForm.status === s ? (s === "lost" ? "#ff3b30" : "#34c759") : "#333"}`, background: postForm.status === s ? (s === "lost" ? "#3a1a1a" : "#1a3a1a") : "#111", color: postForm.status === s ? (s === "lost" ? "#ff3b30" : "#34c759") : "#666", fontSize: 13, fontWeight: 600, cursor: "pointer", textTransform: "capitalize" }}>{s}</button>
-                      ))}
+                      {(["lost", "stray", "found"] as const).map(s => {
+                        const activeColor = s === "lost" ? "#ff3b30" : s === "stray" ? "#f97316" : "#34c759";
+                        const activeBg   = s === "lost" ? "#3a1a1a" : s === "stray" ? "#2a1800" : "#1a3a1a";
+                        const isActive   = postForm.status === s;
+                        return (
+                          <button key={s} onClick={() => setPostForm(f => ({ ...f, status: s }))}
+                            style={{ flex: 1, padding: "8px", borderRadius: 8, border: `1px solid ${isActive ? activeColor : "#333"}`, background: isActive ? activeBg : "#111", color: isActive ? activeColor : "#666", fontSize: 13, fontWeight: 600, cursor: "pointer", textTransform: "capitalize" }}>
+                            {s}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                   <EditField label="Location" value={postForm.last_seen_address || ""} onChange={v => setPostForm(f => ({ ...f, last_seen_address: v }))} />
