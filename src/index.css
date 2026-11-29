@@ -31,8 +31,8 @@ html, body { height: 100%; background: var(--bg); }
   overflow-x: hidden;
 }
 
-button { border: none; cursor: pointer; font-family: inherit; background: none; transition: transform 0.12s ease, opacity 0.12s ease; }
-button:active { transform: scale(0.95) !important; opacity: 0.85; }
+button { border: none; cursor: pointer; font-family: inherit; background: none; transition: opacity 0.12s ease, filter 0.12s ease; }
+button:active { opacity: 0.75; filter: brightness(0.88); }
 input { font-family: inherit; border: none; outline: none; background: none; }
 textarea { font-family: inherit; }
 
