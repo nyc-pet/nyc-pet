@@ -118,7 +118,8 @@ export default function MapPage() {
     const filtered = posts.filter(p => {
       const textMatch = !search || /^\d{5}$/.test(search.trim()) || `${p.name} ${p.species} ${p.last_seen_address}`.toLowerCase().includes(search.toLowerCase());
       const radiusMatch = !radius || !searchCenter || !p.lat || !p.lng ? true : haversine(searchCenter[0], searchCenter[1], p.lat, p.lng) <= radius;
-      const statusMatch = statusFilter === "all" || p.status === statusFilter;
+      // "all" shows only lost + stray; found (reunited) only shows when explicitly selected
+      const statusMatch = statusFilter === "all" ? p.status !== "found" : p.status === statusFilter;
       return textMatch && radiusMatch && statusMatch;
     });
     filtered.forEach(post => {
