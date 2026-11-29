@@ -317,36 +317,52 @@ export default function MapPage() {
           )}
         </div>
 
-        {/* Selected pet card */}
+        {/* Selected pet — bottom sheet */}
         {selected && (
-          <div style={{ position: "absolute", bottom: 160, left: 16, right: 16, zIndex: 1000, background: "white", borderRadius: 24, padding: 16, boxShadow: "0 8px 40px rgba(0,0,0,0.2)", display: "flex", gap: 14, alignItems: "center" }}>
-            {selected.photo_url
-              ? <img src={selected.photo_url} style={{ width: 72, height: 72, borderRadius: 16, objectFit: "cover", flexShrink: 0 }} />
-              : <div style={{ width: 72, height: 72, borderRadius: 16, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, flexShrink: 0 }}>🐾</div>
-            }
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                <span style={{ padding: "3px 10px", borderRadius: 20, fontSize: 11, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : "#34c759" }}>
-                  {selected.status === "lost" ? "Lost" : "Found"}
-                </span>
-                <span style={{ fontSize: 11, color: "#9ca3af" }}>{timeAgo(selected.created_at)}</span>
+          <>
+            {/* Backdrop */}
+            <div onClick={() => setSelected(null)} style={{ position: "absolute", inset: 0, zIndex: 1100, background: "rgba(0,0,0,0.3)" }} />
+
+            {/* Sheet */}
+            <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, zIndex: 1200, background: "#fff", borderRadius: "32px 32px 0 0", paddingBottom: "calc(16px + env(safe-area-inset-bottom))", animation: "slideUp 0.28s ease" }}>
+
+              {/* Arch notch with X button */}
+              <div style={{ display: "flex", justifyContent: "center", marginTop: -22 }}>
+                <button onClick={() => setSelected(null)} style={{ width: 44, height: 44, borderRadius: "50%", background: "#fff", border: "none", boxShadow: "0 2px 12px rgba(0,0,0,0.15)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", zIndex: 1 }}>
+                  <X size={18} color="#111" strokeWidth={2.5} />
+                </button>
               </div>
-              <p style={{ fontSize: 16, fontWeight: 800, color: "#000", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                {selected.name || selected.species}
-              </p>
-              <p style={{ fontSize: 12, color: "#9ca3af", marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                {selected.last_seen_address}
-              </p>
+
+              {/* Content */}
+              <div style={{ display: "flex", gap: 16, alignItems: "center", padding: "16px 20px 20px" }}>
+                {selected.photo_url
+                  ? <img src={selected.photo_url} style={{ width: 80, height: 80, borderRadius: 20, objectFit: "cover", flexShrink: 0 }} />
+                  : <div style={{ width: 80, height: 80, borderRadius: 20, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, flexShrink: 0 }}>🐾</div>
+                }
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+                    <span style={{ padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 700, background: selected.status === "lost" ? "#fff0ef" : "#f0fff4", color: selected.status === "lost" ? "#ff3b30" : "#34c759" }}>
+                      {selected.status === "lost" ? "Lost" : "Found"}
+                    </span>
+                    <span style={{ fontSize: 12, color: "#9ca3af" }}>{timeAgo(selected.created_at)}</span>
+                  </div>
+                  <p style={{ fontSize: 18, fontWeight: 800, color: "#000", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    {selected.name || selected.species}
+                  </p>
+                  <p style={{ fontSize: 13, color: "#9ca3af", marginTop: 3, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    {selected.last_seen_address}
+                  </p>
+                </div>
+              </div>
+
+              {/* View button */}
+              <div style={{ padding: "0 20px" }}>
+                <button onClick={() => navigate(`/pet/${selected.id}`)} style={{ width: "100%", padding: "15px", background: "#111", borderRadius: 18, color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer", border: "none" }}>
+                  View Post
+                </button>
+              </div>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <button onClick={() => navigate(`/pet/${selected.id}`)} style={{ padding: "10px 16px", background: "#111", borderRadius: 14, color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
-                View
-              </button>
-              <button onClick={() => setSelected(null)} style={{ padding: "10px 16px", background: "#f1f5f9", borderRadius: 14, color: "#000", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
-                Close
-              </button>
-            </div>
-          </div>
+          </>
         )}
       </div>
 
