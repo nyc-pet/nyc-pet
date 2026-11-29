@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "../lib/themeContext";
 import { useNavigate } from "react-router-dom";
-import { Search, X, SlidersHorizontal, Check, LocateFixed, Sun, Moon, MapPin, PawPrint, Palette } from "lucide-react";
+import { Search, X, SlidersHorizontal, Check, LocateFixed, Sun, Moon, MapPin, PawPrint, Palette, Maximize2, Minimize2 } from "lucide-react";
 import AppHeader from "../components/AppHeader";
 import { supabase } from "../lib/supabase";
 import type { PetPost } from "../lib/supabase";
@@ -44,6 +44,7 @@ export default function MapPage() {
   const [locating, setLocating] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [statusFilter, setStatusFilter] = useState<"all" | "lost" | "stray" | "found">("all");
+  const [fullscreen, setFullscreen] = useState(false);
   const tileLayer = useRef<L.TileLayer | null>(null);
   const { setIsDark, setMenuOpen } = useTheme();
 
@@ -180,12 +181,12 @@ export default function MapPage() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100dvh", background: "#fff", overflow: "hidden" }}>
+    <div style={{ display: "flex", flexDirection: "column", height: "100dvh", background: "#fff", overflow: "hidden", ...(fullscreen ? { position: "fixed", inset: 0, zIndex: 10200 } : {}) }}>
 
-      {/* ── Header ── */}
-      <AppHeader onMenuOpen={() => setShowMenu(true)} />
+      {/* ── Header (hidden in fullscreen) ── */}
+      {!fullscreen && <AppHeader onMenuOpen={() => setShowMenu(true)} />}
 
-      <div style={{ background: "#fff", padding: "0 20px 16px", flexShrink: 0 }}>
+      {!fullscreen && <div style={{ background: "#fff", padding: "0 20px 16px", flexShrink: 0 }}>
         {/* Search bar + settings button row */}
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, position: "relative" }}>
           <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 10, background: "var(--gray-1,#f5f5f5)", borderRadius: 14, padding: "12px 16px" }}>
@@ -244,7 +245,7 @@ export default function MapPage() {
           )}
         </div>
 
-      </div>
+      </div>}
 
       {/* Tap-outside backdrop to close radius menu */}
       {showRadiusMenu && (
@@ -287,9 +288,10 @@ export default function MapPage() {
           </button>
         </div>
 
-        {/* Status filter toggles — top right of map */}
-        <div style={{ position: "absolute", top: 16, right: 16, zIndex: 1000, display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-end" }}>
-          <div style={{ display: "flex", gap: 6, background: "rgba(255,255,255,0.92)", backdropFilter: "blur(8px)", borderRadius: 24, padding: 4, boxShadow: "0 2px 12px rgba(0,0,0,0.15)" }}>
+        {/* Status filter toggles + fullscreen button — top of map */}
+        <div style={{ position: "absolute", top: 16, left: "50%", transform: "translateX(-50%)", zIndex: 1000, display: "flex", alignItems: "center", gap: 8 }}>
+          {/* Filter pill */}
+          <div style={{ display: "flex", background: "rgba(20,20,20,0.82)", backdropFilter: "blur(12px)", borderRadius: 28, padding: "4px 4px", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", gap: 2 }}>
             {([
               { key: "all",   label: "All",   dot: null },
               { key: "lost",  label: "Lost",  dot: "#ff3b30" },
@@ -297,26 +299,36 @@ export default function MapPage() {
               { key: "found", label: "Found", dot: "#34c759" },
             ] as { key: "all"|"lost"|"stray"|"found"; label: string; dot: string|null }[]).map(({ key, label, dot }) => (
               <button key={key} onClick={() => setStatusFilter(key)}
-                style={{ padding: "6px 14px", borderRadius: 20, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.2s",
-                  background: statusFilter === key ? "#111" : "transparent",
-                  color: statusFilter === key ? "#fff" : "#555",
+                style={{ padding: "7px 14px", borderRadius: 24, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.18s",
+                  background: statusFilter === key ? "#fff" : "transparent",
+                  color: statusFilter === key ? "#111" : "rgba(255,255,255,0.6)",
+                  boxShadow: statusFilter === key ? "0 2px 8px rgba(0,0,0,0.15)" : "none",
                 }}>
-                {dot && <span style={{ width: 7, height: 7, borderRadius: "50%", background: dot, display: "inline-block", flexShrink: 0 }} />}
+                {dot && <span style={{ width: 7, height: 7, borderRadius: "50%", background: dot, display: "inline-block", flexShrink: 0, boxShadow: `0 0 4px ${dot}` }} />}
                 {label}
-                {key !== "all" && <span style={{ fontSize: 10, opacity: 0.75 }}>({posts.filter(p => p.status === key).length})</span>}
+                {key !== "all" && <span style={{ fontSize: 10, opacity: 0.7 }}>({posts.filter(p => p.status === key).length})</span>}
               </button>
             ))}
           </div>
 
-          {/* Area name + radius pill */}
-          {areaName && (
-            <div style={{ padding: "7px 14px", borderRadius: 20, background: "rgba(28,49,78,0.92)", backdropFilter: "blur(8px)", boxShadow: "0 2px 12px rgba(0,0,0,0.2)", display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", letterSpacing: 0.3 }}>
-                {areaName}{radius > 0 ? ` · ${radius}mi` : ""}
-              </span>
-            </div>
-          )}
+          {/* Fullscreen toggle button */}
+          <button onClick={() => setFullscreen(f => !f)}
+            style={{ width: 36, height: 36, borderRadius: "50%", border: "none", cursor: "pointer", background: "rgba(20,20,20,0.82)", backdropFilter: "blur(12px)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", flexShrink: 0 }}>
+            {fullscreen
+              ? <Minimize2 size={15} color="#fff" strokeWidth={2.2} />
+              : <Maximize2 size={15} color="#fff" strokeWidth={2.2} />
+            }
+          </button>
         </div>
+
+        {/* Area name + radius pill */}
+        {areaName && (
+          <div style={{ position: "absolute", top: 60, left: "50%", transform: "translateX(-50%)", zIndex: 1000, padding: "6px 14px", borderRadius: 20, background: "rgba(28,49,78,0.92)", backdropFilter: "blur(8px)", boxShadow: "0 2px 12px rgba(0,0,0,0.2)", display: "flex", alignItems: "center", gap: 6 }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", letterSpacing: 0.3, whiteSpace: "nowrap" }}>
+              {areaName}{radius > 0 ? ` · ${radius}mi` : ""}
+            </span>
+          </div>
+        )}
 
         {/* Selected pet — bottom sheet (same style as GlobalMenu) */}
         {selected && (
