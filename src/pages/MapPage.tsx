@@ -337,7 +337,7 @@ export default function MapPage() {
               </button>
 
               {/* White sheet content */}
-              <div style={{ background: "#fff", paddingBottom: "calc(48px + env(safe-area-inset-bottom))" }}>
+              <div style={{ background: "#fff", paddingBottom: "calc(72px + env(safe-area-inset-bottom))" }}>
 
                 {/* Pet info row */}
                 <div style={{ display: "flex", gap: 16, alignItems: "flex-start", padding: "44px 20px 20px" }}>
