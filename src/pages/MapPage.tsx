@@ -321,10 +321,10 @@ export default function MapPage() {
         {selected && (
           <>
             {/* Backdrop */}
-            <div onClick={() => setSelected(null)} style={{ position: "fixed", inset: 0, zIndex: 9000, background: "rgba(0,0,0,0.4)" }} />
+            <div onClick={() => setSelected(null)} style={{ position: "fixed", inset: 0, zIndex: 10050, background: "rgba(0,0,0,0.4)" }} />
 
             {/* Sheet */}
-            <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 9001, display: "flex", flexDirection: "column", animation: "slideUp 0.3s cubic-bezier(0.32,0.72,0,1)", filter: "drop-shadow(0 -6px 20px rgba(0,0,0,0.2))" }}>
+            <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 10100, display: "flex", flexDirection: "column", animation: "slideUp 0.3s cubic-bezier(0.32,0.72,0,1)", filter: "drop-shadow(0 -6px 20px rgba(0,0,0,0.2))" }}>
 
               {/* Arch SVG — same as GlobalMenu */}
               <svg style={{ position: "absolute", bottom: "calc(100% - 1px)", left: 0, width: "100%", display: "block" }} viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true">
