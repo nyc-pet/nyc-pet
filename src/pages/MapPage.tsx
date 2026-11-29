@@ -337,9 +337,9 @@ export default function MapPage() {
               </button>
 
               {/* White sheet content */}
-              <div style={{ background: "#fff", paddingBottom: "calc(40px + env(safe-area-inset-bottom))" }}>
+              <div style={{ background: "#fff", paddingBottom: "calc(56px + env(safe-area-inset-bottom))" }}>
                 {/* Pet info row */}
-                <div style={{ display: "flex", gap: 16, alignItems: "center", padding: "32px 20px 24px" }}>
+                <div style={{ display: "flex", gap: 16, alignItems: "center", padding: "40px 20px 32px" }}>
                   {selected.photo_url
                     ? <img src={selected.photo_url} style={{ width: 88, height: 88, borderRadius: 20, objectFit: "cover", flexShrink: 0 }} />
                     : <div style={{ width: 88, height: 88, borderRadius: 20, background: "#f1f5f9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, flexShrink: 0 }}>🐾</div>
