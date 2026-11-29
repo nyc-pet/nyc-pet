@@ -290,26 +290,37 @@ export default function MapPage() {
 
         {/* Status filter toggles + fullscreen button — top of map */}
         <div style={{ position: "absolute", top: 16, left: "50%", transform: "translateX(-50%)", zIndex: 1000, display: "flex", alignItems: "center", gap: 8 }}>
-          {/* Filter pill */}
-          <div style={{ display: "flex", background: "rgba(255,255,255,0.92)", backdropFilter: "blur(12px)", borderRadius: 12, padding: "4px 4px", boxShadow: "0 4px 20px rgba(0,0,0,0.2)", gap: 2 }}>
+          {/* All / Lost / Stray pill */}
+          <div style={{ display: "flex", background: "rgba(255,255,255,0.92)", backdropFilter: "blur(12px)", borderRadius: 12, padding: "4px", boxShadow: "0 4px 20px rgba(0,0,0,0.2)", gap: 2 }}>
             {([
               { key: "all",   label: "All",   dot: null },
               { key: "lost",  label: "Lost",  dot: "#ff3b30" },
               { key: "stray", label: "Stray", dot: "#7c3aed" },
-              { key: "found", label: "Found", dot: "#34c759" },
-            ] as { key: "all"|"lost"|"stray"|"found"; label: string; dot: string|null }[]).map(({ key, label, dot }) => (
+            ] as { key: "all"|"lost"|"stray"; label: string; dot: string|null }[]).map(({ key, label, dot }) => (
               <button key={key} onClick={() => setStatusFilter(key)}
                 style={{ padding: "7px 14px", borderRadius: 8, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.18s",
                   background: statusFilter === key ? "#111" : "transparent",
                   color: statusFilter === key ? "#fff" : "#555",
                   boxShadow: statusFilter === key ? "0 2px 8px rgba(0,0,0,0.15)" : "none",
                 }}>
-                {dot && <span style={{ width: 7, height: 7, borderRadius: "50%", background: dot, display: "inline-block", flexShrink: 0, boxShadow: `0 0 4px ${dot}` }} />}
+                {dot && <span style={{ width: 7, height: 7, borderRadius: "50%", background: dot, display: "inline-block", flexShrink: 0 }} />}
                 {label}
                 {key !== "all" && <span style={{ fontSize: 10, opacity: 0.7 }}>({posts.filter(p => p.status === key).length})</span>}
               </button>
             ))}
           </div>
+
+          {/* Found — standalone button */}
+          <button onClick={() => setStatusFilter(statusFilter === "found" ? "all" : "found")}
+            style={{ padding: "7px 14px", borderRadius: 10, border: "none", cursor: "pointer", fontSize: 12, fontWeight: 700, display: "flex", alignItems: "center", gap: 5, transition: "all 0.18s", backdropFilter: "blur(12px)",
+              background: statusFilter === "found" ? "#34c759" : "rgba(255,255,255,0.92)",
+              color: statusFilter === "found" ? "#fff" : "#555",
+              boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
+            }}>
+            <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#34c759", display: "inline-block", flexShrink: 0 }} />
+            Found
+            <span style={{ fontSize: 10, opacity: 0.7 }}>({posts.filter(p => p.status === "found").length})</span>
+          </button>
 
           {/* Fullscreen toggle button */}
           <button onClick={() => setFullscreen(f => !f)}
